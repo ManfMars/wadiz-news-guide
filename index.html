@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>와디즈 새소식 작성 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f0f4fc;--bg3:#e6edf9;--line:#dce4f2;--line2:#c5d2e8;
+  --text:#0f1f5c;--muted:#5a6a8a;--muted2:#94a3b8;--black:#0a1240;
+  --navy:#1b2f6b;--blue:#2e6be6;--blue-dark:#1d58c8;--blue-light:#ebf1fd;--blue-accent:#7db3ff;
+  --c-event:#e8f5e9;--cb-event:#2e7d32;
+  --c-story:#fff3e0;--cb-story:#e65100;
+  --c-reward:#fce4ec;--cb-reward:#c62828;
+  --c-achieve:#e3f2fd;--cb-achieve:#1565c0;
+  --c-faq:#f3e5f5;--cb-faq:#6a1b9a;
+  --c-notice:#f5f5f5;--cb-notice:#424242;
+  --c-collab:#e8eaf6;--cb-collab:#283593;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Pretendard',-apple-system,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97);backdrop-filter:blur(16px)}
+.nav-logo{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--navy)}
+.nav-links{display:flex;gap:2px}
+.nav-link{font-size:13px;font-weight:400;color:var(--muted);padding:5px 12px;border-radius:6px;cursor:pointer;transition:all .15s;text-decoration:none;border:none;background:none;font-family:inherit}
+.nav-link:hover{color:var(--navy)}
+.nav-link.active{color:var(--blue);background:var(--blue-light);font-weight:600}
+@media(max-width:640px){nav{padding:0 20px}.nav-links{display:none}}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:48px;padding-top:100px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0f1f5c 0%,#1b2f6b 45%,#1e3a8a 100%)}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 80% 20%,rgba(125,179,255,.08) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 60% at 10% 80%,rgba(46,107,230,.06) 0%,transparent 60%);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none}
+.hero-tag{font-size:11px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px;display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.hero-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--blue-accent)}
+.hero-eyebrow{font-size:13px;font-weight:400;color:rgba(255,255,255,.5);margin-bottom:12px;position:relative;z-index:1}
+h1.hero-title{font-size:clamp(44px,7vw,96px);font-weight:700;line-height:.95;letter-spacing:-.03em;margin-bottom:36px;color:#ffffff;position:relative;z-index:1}
+h1.hero-title .line2{color:var(--blue-accent)}
+.hero-desc{font-size:15px;font-weight:300;color:rgba(255,255,255,.55);max-width:520px;line-height:1.75;margin-bottom:48px;position:relative;z-index:1}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:80px;position:relative;z-index:1}
+.pill{font-size:12px;font-weight:400;padding:6px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.pill-dark{border-color:rgba(255,255,255,.5);color:#ffffff;background:rgba(255,255,255,.08)}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;position:relative;z-index:1}
+.hero-scroll-label{font-size:11px;font-weight:500;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase}
+.hero-num{font-size:11px;font-weight:500;color:rgba(255,255,255,.35)}
+
+.full-sec{padding:100px 48px;border-bottom:1px solid var(--line)}
+.full-sec .inner{max-width:1120px;margin:0 auto}
+@media(max-width:640px){.full-sec{padding:64px 20px}}
+.sec-eyebrow{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.sec-title{font-size:clamp(28px,4vw,52px);font-weight:700;line-height:1.25;letter-spacing:-.02em;margin-bottom:48px;color:var(--navy)}
+.sec-title .hl{color:var(--blue)}
+
+/* UI 목업 */
+.studio-mockup{border:1px solid var(--line2);border-radius:16px;overflow:hidden;margin-bottom:64px;box-shadow:0 8px 32px rgba(15,31,92,.08)}
+.studio-top-bar{background:#1a1f2e;padding:10px 16px;display:flex;align-items:center;gap:8px}
+.studio-dot{width:10px;height:10px;border-radius:50%}
+.studio-title-bar{padding:0 16px;color:rgba(255,255,255,.5);font-size:12px;margin-left:8px}
+.studio-body{display:grid;grid-template-columns:220px 1fr;background:var(--bg)}
+.studio-sidebar{background:#f7f9fd;border-right:1px solid var(--line);padding:16px 0}
+.studio-sidebar-item{padding:10px 20px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;cursor:default}
+.studio-sidebar-item.active{background:var(--blue-light);color:var(--blue);font-weight:600;border-right:2px solid var(--blue)}
+.studio-sidebar-icon{font-size:14px;width:18px;text-align:center}
+.studio-main{padding:28px 36px;overflow:hidden}
+.studio-main-title{font-size:20px;font-weight:700;color:var(--text);margin-bottom:6px}
+.studio-breadcrumb{font-size:12px;color:var(--muted2);margin-bottom:24px;display:flex;align-items:center;gap:6px}
+.studio-notice{background:#f0faf0;border:1px solid #c8e6c9;border-radius:8px;padding:10px 14px;font-size:12px;color:#2e7d32;margin-bottom:20px;display:flex;align-items:flex-start;gap:8px}
+.studio-form-row{margin-bottom:18px}
+.studio-form-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;display:block}
+.studio-form-label .req{color:#c0392b}
+.studio-select{width:100%;border:1px solid var(--line2);border-radius:6px;padding:9px 12px;font-size:14px;color:var(--muted2);background:var(--bg);display:flex;justify-content:space-between;align-items:center}
+.studio-input{width:100%;border:1px solid var(--line2);border-radius:6px;padding:9px 12px;font-size:14px;color:var(--muted2);background:var(--bg)}
+.studio-textarea{width:100%;border:1px solid var(--line2);border-radius:6px;padding:9px 12px;font-size:13px;color:var(--muted2);background:var(--bg);height:72px;resize:none}
+.studio-noti-section{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.studio-noti-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.studio-noti-btns{display:flex;gap:8px}
+.studio-btn{padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:default;font-family:inherit}
+.studio-btn-primary{background:var(--blue);color:#fff;border:none}
+.studio-btn-outline{background:var(--bg);color:var(--muted);border:1px solid var(--line2)}
+.studio-target-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.studio-chip{font-size:11px;font-weight:500;padding:5px 12px;border:1px solid var(--line2);border-radius:100px;color:var(--muted);background:var(--bg);display:flex;align-items:center;gap:5px}
+.studio-chip.selected{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.studio-chip-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+@media(max-width:640px){.studio-body{grid-template-columns:1fr}.studio-sidebar{display:none}}
+
+/* 말머리 개요 */
+.tag-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:64px}
+@media(max-width:640px){.tag-overview{grid-template-columns:1fr 1fr}}
+.tag-ov-cell{background:var(--bg);padding:22px 24px}
+.tag-ov-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:.04em;display:inline-block;margin-bottom:10px}
+.tag-ov-when{font-size:12px;font-weight:400;color:var(--muted);line-height:1.55}
+
+/* 체크리스트 */
+.check-list{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.check-item{display:flex;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:flex-start}
+.check-item:last-child{border-bottom:none}
+.check-icon{width:20px;height:20px;border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.check-icon.warn{border:1.5px solid #c0392b;color:#c0392b}
+.check-icon.ok{border:1.5px solid var(--blue);color:var(--blue)}
+
+/* 섹션 */
+.tag-section{margin-bottom:72px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.tag-section.visible{opacity:1;transform:none}
+.tag-header{display:flex;align-items:center;gap:14px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.tag-badge-big{font-size:13px;font-weight:700;padding:6px 16px;border-radius:8px;letter-spacing:.04em;flex-shrink:0}
+.tag-name{font-size:20px;font-weight:700;color:var(--navy)}
+.tag-when-inline{font-size:13px;font-weight:300;color:var(--muted);margin-top:3px}
+
+/* 초안 카드 */
+.draft-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:640px){.draft-grid{grid-template-columns:1fr}}
+.draft-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.draft-card.visible{opacity:1;transform:none}
+.draft-card-head{padding:16px 20px;background:var(--bg2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.draft-card-title{font-size:13px;font-weight:600;color:var(--text)}
+.draft-card-dir{font-size:11px;font-weight:500;color:var(--muted2);padding:2px 8px;border:1px solid var(--line2);border-radius:4px;background:var(--bg);white-space:nowrap}
+.draft-body{padding:20px}
+.draft-timing{font-size:11px;font-weight:600;color:var(--muted2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.draft-timing::before{content:'';width:12px;height:1px;background:var(--muted2)}
+.draft-content{font-size:13px;font-weight:300;color:var(--text);line-height:1.85;white-space:pre-wrap;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;font-family:inherit}
+.copy-btn{font-size:12px;font-weight:500;color:var(--blue);border:1px solid rgba(46,107,230,.3);background:var(--blue-light);border-radius:6px;padding:7px 16px;cursor:pointer;font-family:inherit;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.copy-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.draft-photo{font-size:12px;font-weight:300;color:var(--muted);line-height:1.65;padding:10px 12px;background:var(--bg3);border-radius:8px;margin-top:12px}
+.draft-photo strong{font-weight:500;color:var(--muted)}
+
+.notice-box{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:16px 20px;font-size:13px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:32px}
+.notice-box strong{font-weight:600;color:var(--text)}
+
+/* 타이밍 표 */
+.timing-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:48px}
+.timing-table th{background:var(--navy);color:#fff;font-size:12px;font-weight:600;padding:12px 16px;text-align:left;letter-spacing:.04em}
+.timing-table td{padding:14px 16px;font-size:13px;font-weight:300;color:var(--text);border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+.timing-table tr:last-child td{border-bottom:none}
+.timing-table tr:nth-child(even) td{background:var(--bg2)}
+.tt-stage{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.06em;display:block;margin-bottom:3px}
+
+/* 알림 설정 */
+.noti-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:48px}
+@media(max-width:480px){.noti-grid{grid-template-columns:1fr}}
+.noti-cell{background:var(--bg2);padding:24px 28px}
+.noti-label{font-size:11px;font-weight:600;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.noti-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px}
+.noti-desc{font-size:13px;font-weight:300;color:var(--muted);line-height:1.65}
+.noti-rec{display:inline-block;font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-light);border:1px solid rgba(46,107,230,.2);border-radius:4px;padding:3px 10px;margin-top:10px;letter-spacing:.04em}
+
+/* 주의사항 */
+.warn-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:48px}
+@media(max-width:480px){.warn-row{grid-template-columns:1fr}}
+.warn-cell{background:var(--bg);padding:22px 24px}
+.warn-icon{font-size:18px;margin-bottom:10px}
+.warn-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.warn-desc{font-size:12px;font-weight:300;color:var(--muted);line-height:1.6}
+
+footer{padding:40px 48px;border-top:1px solid var(--line);background:var(--blue-light)}
+@media(max-width:640px){footer{padding:28px 20px}}
+.footer-brand{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.footer-copy{font-size:12px;font-weight:300;color:var(--muted);line-height:1.8}
+
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-size:13px;font-weight:500;padding:10px 22px;border-radius:100px;opacity:0;pointer-events:none;transition:all .3s;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">클립보드에 복사되었습니다 ✓</div>
+
+<nav>
+  <div class="nav-logo">WADIZ 새소식 가이드</div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#overview">개요</a>
+    <a class="nav-link" href="#event">이벤트</a>
+    <a class="nav-link" href="#story">메이킹스토리</a>
+    <a class="nav-link" href="#reward">리워드안내</a>
+    <a class="nav-link" href="#achieve">달성률</a>
+    <a class="nav-link" href="#faq">FAQ</a>
+    <a class="nav-link" href="#tips">운영 팁</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag"><div class="hero-tag-dot"></div>와디즈 메이커 공식 가이드</div>
+  <div class="hero-eyebrow">와디즈 펀딩 운영 · 새소식 작성법</div>
+  <h1 class="hero-title">새소식<br><span class="line2">완성 가이드</span></h1>
+  <p class="hero-desc">말머리 7종 · 초안 14개 수록. 복사 → 수정 → 발행만 하면 됩니다.<br>언제, 무엇을, 어떻게 써야 하는지 말머리별로 정리했습니다.</p>
+  <div class="hero-pills">
+    <span class="pill pill-dark">말머리 7종</span>
+    <span class="pill">초안 14개</span>
+    <span class="pill">촬영 가이드 포함</span>
+    <span class="pill">타이밍 전략표 수록</span>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-scroll-label">Scroll</div>
+    <div class="hero-num">7개 섹션</div>
+  </div>
+</div>
+
+<!-- 01 개요 -->
+<div class="full-sec" id="overview">
+<div class="inner">
+  <div class="sec-eyebrow">01 — 새소식이란</div>
+  <h2 class="sec-title">알림신청자에게<br><span class="hl">직접 닿는 채널</span></h2>
+
+  <div class="notice-box" style="margin-bottom:48px">
+    새소식은 알림신청자에게 <strong>와디즈 앱 푸시 알림</strong>으로 전달되는 유일한 무료 채널입니다. 광고비 없이도 이미 관심을 가진 사람들에게 직접 연락할 수 있어요. 꾸준히 발행할수록 구매 전환율이 올라갑니다.
+  </div>
+
+  <!-- 메이커 스튜디오 UI 목업 -->
+  <div class="sec-eyebrow" style="margin-bottom:16px">메이커 스튜디오 · 새소식 작성 화면</div>
+  <div class="studio-mockup">
+    <div class="studio-top-bar">
+      <div class="studio-dot" style="background:#ff5f57"></div>
+      <div class="studio-dot" style="background:#ffbd2e"></div>
+      <div class="studio-dot" style="background:#28c840"></div>
+      <div class="studio-title-bar">wadiz maker studio — 새소식 작성</div>
+    </div>
+    <div class="studio-body">
+      <div class="studio-sidebar">
+        <div class="studio-sidebar-item" style="padding:12px 20px;margin-bottom:8px">
+          <div style="font-size:11px;font-weight:700;color:var(--muted2);letter-spacing:.06em">메이커 스튜디오</div>
+        </div>
+        <div class="studio-sidebar-item"><div class="studio-sidebar-icon">🏠</div>대시보드</div>
+        <div class="studio-sidebar-item"><div class="studio-sidebar-icon">📋</div>프로젝트 작성</div>
+        <div class="studio-sidebar-item"><div class="studio-sidebar-icon">📅</div>일정</div>
+        <div class="studio-sidebar-item"><div class="studio-sidebar-icon">📊</div>데이터·인사이트</div>
+        <div class="studio-sidebar-item"><div class="studio-sidebar-icon">📢</div>마케팅 도구</div>
+        <div class="studio-sidebar-item active"><div class="studio-sidebar-icon">📰</div>새소식</div>
+        <div class="studio-sidebar-item"><div class="studio-sidebar-icon">🧾</div>정산</div>
+        <div class="studio-sidebar-item"><div class="studio-sidebar-icon">⚙️</div>발송·환불 관리</div>
+      </div>
+      <div class="studio-main">
+        <div class="studio-breadcrumb">
+          <span>새소식</span>
+          <span style="color:var(--line2)">›</span>
+          <span style="color:var(--text);font-weight:500">새소식 작성</span>
+        </div>
+        <div class="studio-main-title">새소식 작성</div>
+        <div style="font-size:12px;color:var(--muted2);margin-bottom:20px">← 목록으로 이동</div>
+
+        <div class="studio-notice">
+          <span>ℹ️</span>
+          <span>한국어로 새소식 내용을 작성해 주세요.</span>
+        </div>
+        <div style="background:#f0faf0;border:1px solid #c8e6c9;border-radius:8px;padding:10px 14px;font-size:12px;color:#2e7d32;margin-bottom:8px;display:flex;gap:8px">
+          <span>✅</span><span>개인정보 노출에 주의해 주세요. (예: 010-1234-56**, 김건*, 한강대**4++)</span>
+        </div>
+        <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px 14px;font-size:12px;color:#e65100;margin-bottom:20px;display:flex;gap:8px">
+          <span>⚠️</span><span>외부 채널 광고·유도하는 글은 작성할 수 없어요. 체험단 신청서 양식과 만드는방법 등을 꼭 확인하세요.</span>
+        </div>
+
+        <div class="studio-form-row">
+          <label class="studio-form-label">말머리 선택 <span class="req">*</span> &nbsp;<small style="font-weight:300;color:var(--muted2)">□ 스토리 상단 노출</small></label>
+          <div class="studio-select">
+            <span>말머리 선택</span>
+            <span style="color:var(--muted2)">▾</span>
+          </div>
+        </div>
+
+        <div class="studio-form-row">
+          <label class="studio-form-label">새소식 제목 <span class="req">*</span></label>
+          <div class="studio-input" style="color:var(--muted2)">제목을 입력해 주세요</div>
+          <div style="font-size:11px;color:var(--muted2);text-align:right;margin-top:4px">32자 남음</div>
+        </div>
+
+        <div class="studio-form-row">
+          <label class="studio-form-label">새소식 내용 <span class="req">*</span></label>
+          <div style="border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--bg)">
+            <div style="padding:8px 10px;background:var(--bg2);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted2);display:flex;gap:12px;flex-wrap:wrap">
+              <span>기본 스타일</span><span style="color:var(--line2)">|</span>
+              <span style="font-weight:700">B</span><span style="font-style:italic">I</span><span style="text-decoration:underline">U</span>
+              <span style="color:var(--line2)">|</span>
+              <span>≡</span><span>≡</span><span>☰</span>
+              <span style="color:var(--line2)">|</span>
+              <span>🔗</span><span>🖼</span>
+            </div>
+            <div style="padding:12px 14px;font-size:13px;color:var(--muted2);height:80px">내용을 입력해 주세요...</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);text-align:right;margin-top:4px">글자 수 : 0</div>
+        </div>
+
+        <div class="studio-noti-section">
+          <div class="studio-noti-label">알림 발송 여부 <span style="font-size:10px;font-weight:300;color:var(--muted2)">ℹ️</span></div>
+          <div class="studio-noti-btns">
+            <button class="studio-btn studio-btn-primary">알림 보내기</button>
+            <button class="studio-btn studio-btn-outline">보내지 않기</button>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:8px;line-height:1.6">
+            📢 <strong style="color:var(--muted);font-weight:500">[알림 보내기]</strong> 선택 시 알림이 쌓여 나중에 게시해 주세요.<br>
+            새소식 게시 시 선택한 알림 발송 대상에게 알림이 발송됩니다. (※ 카드로 후 6개월까지만 새소식 알림 발송 가능)
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="studio-noti-label">맞춤 알림 발송 <span style="font-size:10px;background:#2e6be6;color:#fff;padding:1px 6px;border-radius:3px;font-weight:600;margin-left:4px">PRO</span></div>
+          <div class="studio-target-chips">
+            <div class="studio-chip selected"><div class="studio-chip-dot"></div>전체 선택</div>
+            <div class="studio-chip selected"><div class="studio-chip-dot"></div>알림신청 서포터</div>
+            <div class="studio-chip"><div class="studio-chip-dot"></div>현재 참여 서포터</div>
+            <div class="studio-chip"><div class="studio-chip-dot"></div>펀딩 서포터</div>
+            <div class="studio-chip"><div class="studio-chip-dot"></div>지지서명한 서포터</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:24px;justify-content:flex-end">
+          <button class="studio-btn studio-btn-outline">저장하기</button>
+          <button class="studio-btn studio-btn-primary">게시하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 말머리 7종 -->
+  <div class="sec-eyebrow" style="margin-bottom:16px">말머리 7종 한눈에</div>
+  <div class="tag-overview">
+    <div class="tag-ov-cell">
+      <div class="tag-ov-badge" style="background:var(--c-event);color:var(--cb-event)">이벤트</div>
+      <div class="tag-ov-when">체험단·SNS공유·선착순<br>오픈예정 ~ 본펀딩 초반</div>
+    </div>
+    <div class="tag-ov-cell">
+      <div class="tag-ov-badge" style="background:var(--c-story);color:var(--cb-story)">메이킹스토리</div>
+      <div class="tag-ov-when">개발 비화·메이커 사용기<br>본펀딩 D-3~5</div>
+    </div>
+    <div class="tag-ov-cell">
+      <div class="tag-ov-badge" style="background:var(--c-reward);color:var(--cb-reward)">리워드안내</div>
+      <div class="tag-ov-when">구성품·혜택·얼리버드<br>본펀딩 D-1 ~ 오픈 직후</div>
+    </div>
+    <div class="tag-ov-cell">
+      <div class="tag-ov-badge" style="background:var(--c-achieve);color:var(--cb-achieve)">달성률</div>
+      <div class="tag-ov-when">오픈 성과·마감 긴급성<br>D+1~2 · 마감 D-3~5</div>
+    </div>
+    <div class="tag-ov-cell">
+      <div class="tag-ov-badge" style="background:var(--c-faq);color:var(--cb-faq)">FAQ</div>
+      <div class="tag-ov-when">제품·배송·AS 질문<br>본펀딩 중반~후반</div>
+    </div>
+    <div class="tag-ov-cell">
+      <div class="tag-ov-badge" style="background:var(--c-notice);color:var(--cb-notice)">공지사항</div>
+      <div class="tag-ov-when">배송 지연·일정 변경<br>필요 시점에 즉시</div>
+    </div>
+    <div class="tag-ov-cell">
+      <div class="tag-ov-badge" style="background:var(--c-collab);color:var(--cb-collab)">협업·미디어</div>
+      <div class="tag-ov-when">언론 보도·수상 소식<br>발생 즉시</div>
+    </div>
+    <div class="tag-ov-cell" style="background:var(--bg2)">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px">최소 5회 이상</div>
+      <div style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.65">발행 주기가 짧을수록 알림신청자 재방문율이 올라갑니다.</div>
+    </div>
+  </div>
+
+  <!-- 작성 전 필수 체크 -->
+  <div class="sec-eyebrow" style="margin-bottom:16px">작성 전 필수 확인</div>
+  <div class="check-list">
+    <div class="check-item">
+      <div class="check-icon warn">!</div>
+      <div><div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px">개인정보 직접 노출 금지</div><div style="font-size:13px;font-weight:300;color:var(--muted);line-height:1.65">전화번호, 이메일 등 개인정보를 본문에 직접 입력하지 마세요. 개인정보보호법 위반으로 제재를 받을 수 있습니다.</div></div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon warn">!</div>
+      <div><div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px">외부 채널 구매 유도 금지</div><div style="font-size:13px;font-weight:300;color:var(--muted);line-height:1.65">타 플랫폼 구매 유도, 외부 결제 링크는 와디즈 운영 정책 위반입니다. 와디즈 내 구매 경로만 안내해 주세요.</div></div>
+    </div>
+    <div class="check-item">
+      <div class="check-icon ok">✓</div>
+      <div><div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px">[ ] 표시 교체 필수</div><div style="font-size:13px;font-weight:300;color:var(--muted);line-height:1.65">아래 초안의 <strong style="color:var(--text)">[날짜], [N명], [달성률]</strong> 등 괄호 안 내용은 실제 수치로 반드시 교체한 후 발행해 주세요.</div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- 02 이벤트 -->
+<div class="full-sec" id="event">
+<div class="inner">
+  <div class="sec-eyebrow">02 — 말머리 · 이벤트</div>
+  <h2 class="sec-title">모수를 늘리는<br><span class="hl">이벤트 새소식</span></h2>
+  <div class="notice-box">
+    이벤트 새소식은 알림신청자를 <strong>늘리고 재방문을 유도</strong>하는 데 효과적입니다. 참여 조건은 간단하게, 혜택은 명확하게 써주세요. 오픈예정 기간에 1~2회 발행을 권장합니다.
+  </div>
+  <div class="tag-section">
+    <div class="tag-header">
+      <div class="tag-badge-big" style="background:var(--c-event);color:var(--cb-event)">이벤트</div>
+      <div>
+        <div class="tag-name">체험단 모집 vs SNS 공유 이벤트</div>
+        <div class="tag-when-inline">오픈예정 진행 중 ~ 본펀딩 초반 · 최소 1회 권장</div>
+      </div>
+    </div>
+    <div class="draft-grid">
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">A형 · 체험단 모집</div>
+          <div class="draft-card-dir">신뢰도 확보형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">오픈예정 진행 중 — 지금 바로 발행 권장</div>
+          <div class="draft-content">🎁 [브랜드명] 체험단 [N]명을 모집합니다!
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다 :)
+
+오픈예정 공개 후 보내주시는 뜨거운 관심에 진심으로 감사드립니다.
+이 감사한 마음을 담아, [제품명]을 세상에서 가장 먼저 경험해보실 체험단을 모집합니다!
+
+📌 모집 인원: [N]명
+📌 모집 기간: [시작 날짜] ~ [종료 날짜]
+📌 당첨 발표: [날짜]
+📌 참여 조건:
+  ✅ 와디즈 알림신청
+  ✅ 메이커 팔로우
+  ✅ 아래 신청 링크 작성
+
+📝 [신청 링크 삽입]
+
+체험 후 와디즈 커뮤니티 또는 SNS에 솔직한 후기를 남겨주세요!
+궁금한 점은 댓글로 남겨주세요 :)</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — 제품 전체샷 또는 책상 위 연출 컷 1장 권장. 신청 링크는 네이버 폼 또는 구글 폼 사용.</div>
+        </div>
+      </div>
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">B형 · SNS 공유 이벤트</div>
+          <div class="draft-card-dir">바이럴 확산형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">오픈예정 중반 또는 본펀딩 초반</div>
+          <div class="draft-content">📣 SNS에 공유하면 [N]명 추첨 선물!
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다 :)
+
+알림신청자 [N]명 돌파를 기념해 특별한 이벤트를 준비했어요!
+
+📌 이벤트 방법:
+  1️⃣ 이 새소식 또는 프로젝트 링크를 SNS에 공유
+  2️⃣ [브랜드 인스타그램 @계정] 팔로우
+  3️⃣ 공유 화면 캡처 후 댓글로 남겨주세요!
+
+🎁 당첨 혜택: [당첨 혜택 내용]
+📌 당첨 인원: [N]명
+📌 이벤트 기간: [시작 날짜] ~ [종료 날짜]
+
+주변에 [제품 혜택 한 줄]가 필요한 분들께 공유해 주세요!
+여러분의 공유 하나가 저희에게 큰 힘이 됩니다 :)</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — 제품 + 라이프스타일 연출 컷. 공유 유도를 위해 시각적으로 임팩트 있는 이미지 사용 권장.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 03 메이킹스토리 -->
+<div class="full-sec" id="story">
+<div class="inner">
+  <div class="sec-eyebrow">03 — 말머리 · 메이킹스토리</div>
+  <h2 class="sec-title">신뢰를 만드는<br><span class="hl">메이킹스토리</span></h2>
+  <div class="notice-box">
+    메이킹스토리는 <strong>구매를 망설이는 서포터</strong>를 설득하는 가장 강력한 콘텐츠입니다. "왜 이 제품을 만들었는가"에 대한 진심이 담길수록 전환율이 높아집니다. 본펀딩 오픈 D-3~5에 발행하면 가장 효과적입니다.
+  </div>
+  <div class="tag-section">
+    <div class="tag-header">
+      <div class="tag-badge-big" style="background:var(--c-story);color:var(--cb-story)">메이킹스토리</div>
+      <div>
+        <div class="tag-name">개발 비화 vs 메이커 직접 사용기</div>
+        <div class="tag-when-inline">본펀딩 오픈 D-3~5 · 본펀딩 중반에 1회 추가 가능</div>
+      </div>
+    </div>
+    <div class="draft-grid">
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">A형 · 탄생 비화</div>
+          <div class="draft-card-dir">개발 스토리형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">본펀딩 오픈 D-3~5</div>
+          <div class="draft-content">[제품 핵심 특징]이 왜 [주요 수치·기능]이어야 했는가
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다.
+
+알림신청 [N]명 돌파! 보내주시는 관심에 매일 설레는 마음입니다 :)
+
+저희가 가장 불편했던 건 딱 하나였어요.
+"[기존 제품의 불편함 한 줄 — 구체적으로]"
+
+[브랜드명]은 이 불편함에서 출발했습니다.
+"[왜 이 문제를 해결하고 싶었는지 — 진심을 담아서]"
+
+수차례 샘플링을 반복하며 [제품의 핵심 기능·수치]에 도달했습니다.
+[핵심 기능이 실제로 어떤 상황에서 어떻게 좋은지 — 구체적 장면 묘사]
+
+다음엔 리워드 구성을 상세히 안내해드릴게요!
+궁금한 점은 댓글로 남겨주세요 :)</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — 개발 과정 컷 또는 샘플 테스트 사진이 있으면 신뢰도 UP. 없으면 제품 클로즈업 2~3장 활용.</div>
+        </div>
+      </div>
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">B형 · 메이커 직접 사용기</div>
+          <div class="draft-card-dir">실사용형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">본펀딩 오픈 D-3~5 또는 중반</div>
+          <div class="draft-content">메이커가 직접 [N]일간 써봤습니다 — [제품명] 솔직 후기
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다.
+
+"직접 쓰면 어떤가요?" 라는 질문을 많이 주셔서,
+메이커가 직접 [N]일간 사용한 솔직한 후기를 전달드립니다.
+
+[구체적인 사용 상황 1 — 일상 속 장면으로 묘사]
+[어떤 점이 좋았는지 — 수치나 감각으로 표현]
+
+[구체적인 사용 상황 2]
+[어떤 점이 예상과 달랐는지 — 솔직하게]
+
+[전반적인 소감 한 줄]
+
+궁금한 점은 댓글로 남겨주세요!
+다음엔 리워드 혜택을 상세히 안내해드릴게요.</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — 실제 사용 장면 촬영 필수. 세팅된 연출보다 생생한 현장 컷이 신뢰도를 훨씬 높여줍니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 04 리워드안내 -->
+<div class="full-sec" id="reward">
+<div class="inner">
+  <div class="sec-eyebrow">04 — 말머리 · 리워드안내</div>
+  <h2 class="sec-title">혜택을 각인시키는<br><span class="hl">리워드 안내</span></h2>
+  <div class="notice-box">
+    리워드 안내는 <strong>구매 결정의 마지막 허들을 제거</strong>합니다. "얼마나 좋은 혜택인지"를 명확하게 보여줄수록 전환율이 올라갑니다. 본펀딩 D-1에 반드시 발행하세요.
+  </div>
+  <div class="tag-section">
+    <div class="tag-header">
+      <div class="tag-badge-big" style="background:var(--c-reward);color:var(--cb-reward)">리워드안내</div>
+      <div>
+        <div class="tag-name">오픈 D-1 예고 vs 구성품 상세 안내</div>
+        <div class="tag-when-inline">본펀딩 D-1 필수 · 오픈 당일 또는 D+1 추가 권장</div>
+      </div>
+    </div>
+    <div class="draft-grid">
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">A형 · 오픈 D-1 예고</div>
+          <div class="draft-card-dir">긴급성형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">본펀딩 오픈 전날 · 오후 발행 권장</div>
+          <div class="draft-content">내일 드디어 오픈! 리워드 구성 미리 확인하세요
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다.
+
+드디어 내일 [날짜]([요일]) [시간], [제품명] 본펀딩이 오픈됩니다!
+
+오픈 기념으로 준비한 얼리버드 혜택 미리 알려드릴게요 :)
+
+📦 이번 리워드 구성
+  ✅ [제품명] 본체
+  ✅ [구성품 2]
+  ✅ [사은품 — 없으면 삭제]
+
+💸 와디즈 단독 얼리버드 할인
+  · [리워드 티어 1]: [할인율] OFF
+  · [리워드 티어 2]: [할인율] OFF
+  · 정가 복귀 전 소량 한정!
+
+🚚 배송 안내
+  · 예정 출고일: [날짜]
+  · 도서산간 추가배송비: [금액]원
+
+수량이 넉넉하지 않아 조기 마감될 수 있어요.
+내일 [시간], 놓치지 마세요!</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — 구성품 전체 플랫레이 1장 + 제품 단독 컷 1장. 가격 혜택 정리 이미지가 있으면 더 효과적입니다.</div>
+        </div>
+      </div>
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">B형 · 구성품 상세 안내</div>
+          <div class="draft-card-dir">혜택 강조형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">본펀딩 오픈 당일 또는 D+1</div>
+          <div class="draft-content">지금 서포터님께만 드리는 특별 혜택 공개!
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다.
+
+"혜택이 구체적으로 뭔가요?" 라는 질문을 많이 주셨어요.
+오늘은 리워드 구성을 하나하나 자세히 설명해드릴게요 :)
+
+🌟 [구성품 1] — [구성품명]
+[특징 및 활용법 — 왜 이걸 넣었는지 이유도 함께]
+
+🌟 [구성품 2 또는 사은품] — [이름]
+[특징 및 활용법]
+
+💸 얼리버드 할인은 [날짜]까지만
+지금 참여하시면 최대 [할인율]% 할인된 가격에 구매하실 수 있습니다.
+기간이 끝나면 정가로 전환되니 서두러주세요!
+
+🚚 배송은 [날짜] 예정입니다.
+
+궁금한 점은 언제든 댓글로 남겨주세요 :)</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — 사은품을 함께 배치한 플랫레이 컷. 사은품이 없으면 패키지 외관 컷 활용.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 05 달성률 -->
+<div class="full-sec" id="achieve">
+<div class="inner">
+  <div class="sec-eyebrow">05 — 말머리 · 달성률</div>
+  <h2 class="sec-title">사회적 증거를 만드는<br><span class="hl">달성률 새소식</span></h2>
+  <div class="notice-box">
+    달성률 새소식은 <strong>사회적 증거(Social Proof)</strong>로 작동합니다. "이미 많은 사람이 선택했다"는 메시지가 관망하던 서포터의 결제를 유도합니다. 오픈 직후와 마감 임박 시점, 두 번은 반드시 발행하세요.
+  </div>
+  <div class="tag-section">
+    <div class="tag-header">
+      <div class="tag-badge-big" style="background:var(--c-achieve);color:var(--cb-achieve)">달성률</div>
+      <div>
+        <div class="tag-name">오픈 직후 감사 vs 마감 임박 긴급성</div>
+        <div class="tag-when-inline">본펀딩 D+1~2 · 마감 D-3~5 · 두 번 모두 필수</div>
+      </div>
+    </div>
+    <div class="draft-grid">
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">A형 · 오픈 직후 감사</div>
+          <div class="draft-card-dir">감사·사회증거형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">본펀딩 오픈 후 1~2시간 내 발행 · 늦어도 D+1</div>
+          <div class="draft-content">오픈 [N]시간 만에 [달성률]% 달성! 감사합니다 🔥
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다.
+
+어제 [시간] 오픈 이후, [N]시간 만에 [달성률]%를 달성했습니다!
+[N]분의 서포터님께서 함께해주셨어요 🙏
+
+[제품 준비 기간 또는 메이커의 진심 한 줄 — 감사 메시지]
+
+현재 초기 물량이 빠르게 소진되고 있어요.
+지금 참여하시면 [혜택]에 유리합니다!
+
+주변에 [타깃 고객 상황]에 계신 분께 공유해주시면 큰 힘이 돼요 :)</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — 달성률 스크린샷 필수. [달성률], [N시간], [서포터 수]는 실제 수치로 반드시 교체.</div>
+        </div>
+      </div>
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">B형 · 마감 임박 알림</div>
+          <div class="draft-card-dir">긴급성형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">마감 D-3~5 · 잔여 광고예산과 함께 집중 집행</div>
+          <div class="draft-content">마감 [N]일 전! 이 가격, 이번이 마지막입니다 ⏰
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다.
+
+[제품명] 펀딩 마감이 [N]일 앞으로 다가왔습니다.
+
+현재까지 [서포터 수]분이 함께해 주셨고,
+누적 달성률은 [달성률]%입니다.
+
+마감 이후에는 이 가격으로 다시 구매하기 어렵습니다.
+[할인 혜택]은 오직 이번 펀딩 기간에만 적용됩니다.
+
+✅ 지금 참여하면
+  · 와디즈 단독 [할인율]% 할인가 적용
+  · [추가 혜택 1]
+  · [추가 혜택 2 — 없으면 삭제]
+
+망설이고 계신 분들께 드리는 마지막 안내입니다.
+[마감 날짜] 전에 꼭 확인해주세요!</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — "D-N" 카운트다운 이미지 또는 마감 강조 그래픽. 붉은 포인트 컬러로 긴급성 강조.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 06 FAQ -->
+<div class="full-sec" id="faq">
+<div class="inner">
+  <div class="sec-eyebrow">06 — 말머리 · FAQ</div>
+  <h2 class="sec-title">구매 장벽을 없애는<br><span class="hl">FAQ 새소식</span></h2>
+  <div class="notice-box">
+    FAQ 새소식은 <strong>구매를 망설이게 만드는 마지막 장벽</strong>을 제거합니다. 커뮤니티에 쌓인 실제 댓글 질문을 바탕으로 작성하면 가장 효과적입니다. 본펀딩 중반에 1회 발행을 권장합니다.
+  </div>
+  <div class="tag-section">
+    <div class="tag-header">
+      <div class="tag-badge-big" style="background:var(--c-faq);color:var(--cb-faq)">FAQ</div>
+      <div>
+        <div class="tag-name">제품 사용 FAQ vs 배송·AS FAQ</div>
+        <div class="tag-when-inline">본펀딩 중반 · 마감 D-7 이내 추가 권장</div>
+      </div>
+    </div>
+    <div class="draft-grid">
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">A형 · 제품 사용 FAQ</div>
+          <div class="draft-card-dir">구매 전 궁금증 해소형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">본펀딩 중반 · 댓글 질문 5개 이상 쌓이면 즉시</div>
+          <div class="draft-content">서포터님들이 가장 많이 물어보신 질문 모음! 🔍
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다.
+
+커뮤니티와 댓글로 주신 질문들을 모아 답변드립니다 :)
+
+Q1. [자주 묻는 제품 기능 질문 1]?
+A. [명확하고 구체적인 답변 — 수치 포함 권장]
+
+Q2. [자주 묻는 제품 기능 질문 2]?
+A. [답변]
+
+Q3. [자주 묻는 제품 기능 질문 3]?
+A. [답변]
+
+Q4. [자주 묻는 제품 기능 질문 4]?
+A. [답변]
+
+Q5. A/S는 어떻게 되나요?
+A. 와디즈 펀딩 구매자 한정 [보증 기간] 무상 보증이 적용됩니다.
+
+더 궁금한 점은 댓글로 남겨주세요!</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — 제품 다양한 사용 장면 2~3장. 실제 댓글 질문을 기반으로 내용 수정하면 신뢰도가 훨씬 높아집니다.</div>
+        </div>
+      </div>
+      <div class="draft-card">
+        <div class="draft-card-head">
+          <div class="draft-card-title">B형 · 배송·AS FAQ</div>
+          <div class="draft-card-dir">구매 후 안심형</div>
+        </div>
+        <div class="draft-body">
+          <div class="draft-timing">본펀딩 중반~후반 · A형 발행 후 1주 뒤 권장</div>
+          <div class="draft-content">배송과 A/S에 대해 자주 물어보시는 것들 모아봤어요! 📦
+
+안녕하세요, 소중한 서포터님! [브랜드명]입니다.
+
+주문 후 어떻게 되는지, A/S는 어떻게 받는지 걱정되시는 분들을 위해
+오늘은 배송과 A/S 관련 질문만 모아 답변드립니다 :)
+
+Q1. 언제 배송되나요?
+A. 예정 출고일은 [날짜]입니다. 순차 출고 예정이며, 선물용 구매 시 여유 있게 주문해 주세요.
+
+Q2. 도서산간 지역도 배송되나요?
+A. 네, 가능합니다. 다만 추가 배송비 [금액]원이 발생합니다.
+
+Q3. 불량이 생기면 어떻게 하나요?
+A. 수령 후 7일 이내 불량 확인 시 무상 교환해드립니다. [연락 방법]으로 연락해 주세요.
+
+Q4. 단순 변심 반품은 가능한가요?
+A. 와디즈 펀딩 특성상 단순 변심 반품은 어렵습니다. 구매 전 꼼꼼히 확인해 주세요.
+
+Q5. [보증 기간] 무상 보증은 어떤 경우에 적용되나요?
+A. 정상 사용 중 발생한 제품 결함에 한해 무상 수리 또는 교환 처리해드립니다.
+
+더 궁금한 점은 댓글로 남겨주세요!</div>
+          <button class="copy-btn" onclick="copyText(this)">📋 복사하기</button>
+          <div class="draft-photo"><strong>📷 사진 가이드</strong> — 패키지 외관 또는 언박싱 컷. 구매자 안심감을 높이는 깔끔한 이미지 활용.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 07 운영 팁 -->
+<div class="full-sec" id="tips">
+<div class="inner">
+  <div class="sec-eyebrow">07 — 발행 타이밍</div>
+  <h2 class="sec-title">언제 올려야<br><span class="hl">효과가 있을까</span></h2>
+
+  <!-- 핵심 요약 카드 3종 -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:64px">
+    <div style="background:var(--navy);padding:28px 28px">
+      <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">전체 기간 기준</div>
+      <div style="font-size:52px;font-weight:700;color:#fff;line-height:1;letter-spacing:-.03em;margin-bottom:6px">5회</div>
+      <div style="font-size:13px;font-weight:300;color:rgba(255,255,255,.6)">이상 발행해야<br>전환율이 유지됩니다</div>
+    </div>
+    <div style="background:var(--bg2);padding:28px 28px">
+      <div style="font-size:11px;font-weight:600;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">권장 발행 주기</div>
+      <div style="font-size:52px;font-weight:700;color:var(--navy);line-height:1;letter-spacing:-.03em;margin-bottom:6px">2~3일</div>
+      <div style="font-size:13px;font-weight:300;color:var(--muted)">에 1개 꼴로 발행하면<br>알림신청자 이탈을 막을 수 있습니다</div>
+    </div>
+    <div style="background:var(--bg);padding:28px 28px">
+      <div style="font-size:11px;font-weight:600;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">펀딩 4주 기준</div>
+      <div style="font-size:52px;font-weight:700;color:var(--navy);line-height:1;letter-spacing:-.03em;margin-bottom:6px">7개+</div>
+      <div style="font-size:13px;font-weight:300;color:var(--muted)">가 이상적입니다<br><span style="font-size:12px;color:var(--muted2)">오픈예정 2~3개 + 본펀딩 4~5개</span></div>
+    </div>
+  </div>
+
+  <!-- 시각적 타임라인 -->
+  <div class="sec-eyebrow" style="margin-bottom:20px">전체 일정 타임라인 — 오픈예정 14~21일 · 본펀딩 14~21일 기준</div>
+
+  <!-- 구간 헤더 바 -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+    <div style="background:var(--bg3);border:1px solid var(--line2);border-radius:10px;padding:10px 18px;display:flex;align-items:center;gap:8px">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--blue-accent);flex-shrink:0"></div>
+      <span style="font-size:13px;font-weight:700;color:var(--navy)">오픈예정 기간</span>
+      <span style="font-size:12px;font-weight:300;color:var(--muted);margin-left:4px">14~21일</span>
+    </div>
+    <div style="background:var(--blue-light);border:1px solid rgba(46,107,230,.2);border-radius:10px;padding:10px 18px;display:flex;align-items:center;gap:8px">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0"></div>
+      <span style="font-size:13px;font-weight:700;color:var(--navy)">본펀딩 기간</span>
+      <span style="font-size:12px;font-weight:300;color:var(--muted);margin-left:4px">14~21일</span>
+    </div>
+  </div>
+
+  <!-- 세로 타임라인 -->
+  <div style="border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:48px">
+
+    <!-- 행 1: 이벤트 -->
+    <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--line)">
+      <div style="background:var(--bg3);padding:20px 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line2)">
+        <div style="font-size:10px;font-weight:700;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">오픈예정</div>
+        <div style="font-size:13px;font-weight:700;color:var(--navy)">시작 직후</div>
+        <div style="font-size:11px;font-weight:300;color:var(--muted);margin-top:2px">최대한 빨리</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--bg);display:flex;align-items:center;gap:16px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--c-event);border:2px solid var(--cb-event);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px">🎁</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
+            <span style="background:var(--c-event);color:var(--cb-event);padding:2px 10px;border-radius:5px;font-size:11px;font-weight:700">이벤트</span>
+            <span style="font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:2px 8px;border-radius:4px">발행 #1</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px">체험단 모집</div>
+          <div style="font-size:13px;font-weight:300;color:var(--muted)">알림신청 모수 확대 · 체험단 후기로 신뢰도 확보</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 행 2: 메이킹스토리 -->
+    <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--line)">
+      <div style="background:var(--bg3);padding:20px 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line2)">
+        <div style="font-size:10px;font-weight:700;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">오픈예정</div>
+        <div style="font-size:13px;font-weight:700;color:var(--navy)">D-5~7</div>
+        <div style="font-size:11px;font-weight:300;color:var(--muted);margin-top:2px">본펀딩 오픈 전</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--bg);display:flex;align-items:center;gap:16px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--c-story);border:2px solid var(--cb-story);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px">✍️</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
+            <span style="background:var(--c-story);color:var(--cb-story);padding:2px 10px;border-radius:5px;font-size:11px;font-weight:700">메이킹스토리</span>
+            <span style="font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:2px 8px;border-radius:4px">발행 #2</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px">탄생 비화 또는 메이커 직접 사용기</div>
+          <div style="font-size:13px;font-weight:300;color:var(--muted)">재방문 유도 + 구매 신뢰도 구축 · 오픈 기대감 고조</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 행 3: 리워드안내 (D-1) — 구분선 강조 -->
+    <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:2px solid var(--blue)">
+      <div style="background:var(--bg3);padding:20px 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line2)">
+        <div style="font-size:10px;font-weight:700;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">오픈예정</div>
+        <div style="font-size:13px;font-weight:700;color:var(--navy)">D-1</div>
+        <div style="font-size:11px;font-weight:300;color:var(--muted);margin-top:2px">오픈 전날</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--bg);display:flex;align-items:center;gap:16px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--c-reward);border:2px solid var(--cb-reward);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px">📦</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
+            <span style="background:var(--c-reward);color:var(--cb-reward);padding:2px 10px;border-radius:5px;font-size:11px;font-weight:700">리워드안내</span>
+            <span style="font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:2px 8px;border-radius:4px">발행 #3</span>
+            <span style="font-size:11px;font-weight:700;color:#c62828;background:#fce4ec;padding:2px 8px;border-radius:4px">필수</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px">오픈 D-1 리워드 예고</div>
+          <div style="font-size:13px;font-weight:300;color:var(--muted)">얼리버드 혜택 공개 · 오픈 당일 결제 유도</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D-DAY 구분 배너 -->
+    <div style="background:var(--navy);padding:12px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.1)">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--blue-accent);flex-shrink:0"></div>
+      <span style="font-size:12px;font-weight:700;color:#fff;letter-spacing:.06em">D-DAY · 본펀딩 오픈</span>
+      <span style="font-size:11px;font-weight:300;color:rgba(255,255,255,.5);margin-left:4px">이 시점부터 본펀딩 구간</span>
+    </div>
+
+    <!-- 행 4: 달성률 (오픈 직후) -->
+    <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--line)">
+      <div style="background:var(--blue-light);padding:20px 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(46,107,230,.2)">
+        <div style="font-size:10px;font-weight:700;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">본펀딩</div>
+        <div style="font-size:13px;font-weight:700;color:var(--navy)">오픈 당일</div>
+        <div style="font-size:11px;font-weight:300;color:var(--muted);margin-top:2px">1~2시간 내</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--bg);display:flex;align-items:center;gap:16px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px">🔥</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
+            <span style="background:var(--c-achieve);color:var(--cb-achieve);padding:2px 10px;border-radius:5px;font-size:11px;font-weight:700">달성률</span>
+            <span style="font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:2px 8px;border-radius:4px">발행 #4</span>
+            <span style="font-size:11px;font-weight:700;color:#c62828;background:#fce4ec;padding:2px 8px;border-radius:4px">필수</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px">오픈 직후 달성률 공유</div>
+          <div style="font-size:13px;font-weight:300;color:var(--muted)">사회적 증거 형성 · 관망 서포터 결제 유도</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 행 5: FAQ -->
+    <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--line)">
+      <div style="background:var(--blue-light);padding:20px 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(46,107,230,.2)">
+        <div style="font-size:10px;font-weight:700;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">본펀딩</div>
+        <div style="font-size:13px;font-weight:700;color:var(--navy)">7~10일차</div>
+        <div style="font-size:11px;font-weight:300;color:var(--muted);margin-top:2px">중반 2회</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--bg);display:flex;align-items:center;gap:16px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--c-faq);border:2px solid var(--cb-faq);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px">🔍</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
+            <span style="background:var(--c-faq);color:var(--cb-faq);padding:2px 10px;border-radius:5px;font-size:11px;font-weight:700">FAQ</span>
+            <span style="font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:2px 8px;border-radius:4px">발행 #5 · #6</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px">제품 사용 FAQ → 배송·AS FAQ</div>
+          <div style="font-size:13px;font-weight:300;color:var(--muted)">구매 장벽 제거 · 댓글 질문 기반으로 작성하면 효과적</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 행 6: 마감 달성률 -->
+    <div style="display:grid;grid-template-columns:140px 1fr">
+      <div style="background:var(--blue-light);padding:20px 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(46,107,230,.2)">
+        <div style="font-size:10px;font-weight:700;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">본펀딩</div>
+        <div style="font-size:13px;font-weight:700;color:var(--navy)">마감 D-3~5</div>
+        <div style="font-size:11px;font-weight:300;color:var(--muted);margin-top:2px">마감 임박</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--bg);display:flex;align-items:center;gap:16px">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--c-achieve);border:2px solid var(--cb-achieve);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px">⏰</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
+            <span style="background:var(--c-achieve);color:var(--cb-achieve);padding:2px 10px;border-radius:5px;font-size:11px;font-weight:700">달성률</span>
+            <span style="font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:2px 8px;border-radius:4px">발행 #7</span>
+            <span style="font-size:11px;font-weight:700;color:#c62828;background:#fce4ec;padding:2px 8px;border-radius:4px">필수</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px">마감 임박 긴급성 알림</div>
+          <div style="font-size:13px;font-weight:300;color:var(--muted)">미결제 알림신청자 타겟 발송 · 마지막 전환 유도</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 펀딩 기간별 발행 개수 가이드 -->
+  <div class="sec-eyebrow" style="margin-bottom:16px">펀딩 총 기간별 권장 발행 개수</div>
+  <div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:48px">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line)">
+      <div style="background:var(--bg2);padding:24px 24px">
+        <div style="font-size:11px;font-weight:700;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">오픈예정 14일 + 본펀딩 14일</div>
+        <div style="font-size:38px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:8px">5~6개<span style="font-size:16px;font-weight:400;color:var(--muted);margin-left:4px">이상</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
+          <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between">
+            <span>오픈예정</span><span style="font-weight:600;color:var(--text)">2개</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between">
+            <span>본펀딩</span><span style="font-weight:600;color:var(--text)">3~4개</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:4px">2~3일에 1개 페이스</div>
+        </div>
+      </div>
+      <div style="background:var(--bg);padding:24px 24px;border:2px solid var(--blue);margin:-1px;z-index:1;position:relative">
+        <div style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">오픈예정 14~21일 + 본펀딩 14~21일</div>
+        <div style="font-size:38px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:8px">7~9개<span style="font-size:16px;font-weight:400;color:var(--muted);margin-left:4px">권장</span></div>
+        <div style="background:var(--blue);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:4px;display:inline-block;margin-bottom:6px;letter-spacing:.04em">가장 일반적인 케이스</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;border-top:1px solid var(--line2);padding-top:14px">
+          <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between">
+            <span>오픈예정</span><span style="font-weight:600;color:var(--text)">2~3개</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between">
+            <span>본펀딩</span><span style="font-weight:600;color:var(--text)">5~6개</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:4px">2~3일에 1개 페이스</div>
+        </div>
+      </div>
+      <div style="background:var(--bg2);padding:24px 24px">
+        <div style="font-size:11px;font-weight:700;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">오픈예정 21일+ + 본펀딩 21일+</div>
+        <div style="font-size:38px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:8px">10개+<span style="font-size:16px;font-weight:400;color:var(--muted);margin-left:4px">도전</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
+          <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between">
+            <span>오픈예정</span><span style="font-weight:600;color:var(--text)">3~4개</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between">
+            <span>본펀딩</span><span style="font-weight:600;color:var(--text)">6~7개</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:4px">3일에 1개 페이스 유지</div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:14px 24px;background:var(--bg3);font-size:12px;font-weight:300;color:var(--muted);line-height:1.6;border-top:1px solid var(--line)">
+      💡 <strong style="font-weight:500;color:var(--text)">오픈예정 기간이 짧을수록</strong> 본펀딩 초반에 새소식을 더 빠르게 연속 발행해 분위기를 만들어야 합니다. 오픈예정이 14일 미만이면 D-3부터 매일 1개씩 발행을 권장합니다.
+    </div>
+  </div>
+
+  <!-- 요일·시간 팁 -->
+  <div class="sec-eyebrow" style="margin-bottom:16px">언제 발행하면 더 많이 열어볼까</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:48px">
+    <div style="background:var(--bg);padding:24px 28px">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">📅 요일</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--blue-light);border:1px solid rgba(46,107,230,.2);border-radius:8px">
+          <span style="font-size:13px;font-weight:600;color:var(--navy)">화·수·목</span>
+          <span style="font-size:11px;font-weight:700;color:var(--blue);background:#fff;padding:2px 10px;border-radius:4px">최고</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border-radius:8px">
+          <span style="font-size:13px;font-weight:400;color:var(--text)">월 · 금</span>
+          <span style="font-size:11px;font-weight:500;color:var(--muted);background:var(--bg3);padding:2px 10px;border-radius:4px">보통</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border-radius:8px">
+          <span style="font-size:13px;font-weight:400;color:var(--muted)">토 · 일</span>
+          <span style="font-size:11px;font-weight:500;color:var(--muted2);background:var(--bg3);padding:2px 10px;border-radius:4px">낮음</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--bg);padding:24px 28px">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">⏰ 시간대</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--blue-light);border:1px solid rgba(46,107,230,.2);border-radius:8px">
+          <span style="font-size:13px;font-weight:600;color:var(--navy)">오전 10~12시</span>
+          <span style="font-size:11px;font-weight:700;color:var(--blue);background:#fff;padding:2px 10px;border-radius:4px">최고</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--blue-light);border:1px solid rgba(46,107,230,.2);border-radius:8px">
+          <span style="font-size:13px;font-weight:600;color:var(--navy)">저녁 7~9시</span>
+          <span style="font-size:11px;font-weight:700;color:var(--blue);background:#fff;padding:2px 10px;border-radius:4px">최고</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg2);border-radius:8px">
+          <span style="font-size:13px;font-weight:400;color:var(--muted)">점심 12~1시</span>
+          <span style="font-size:11px;font-weight:500;color:var(--muted);background:var(--bg3);padding:2px 10px;border-radius:4px">보통</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 알림 발송 설정 -->
+  <div class="sec-eyebrow" style="margin-bottom:16px">알림 발송 설정 가이드</div>
+  <div class="noti-grid">
+    <div class="noti-cell">
+      <div class="noti-label">알림 보내기</div>
+      <div class="noti-title">전체 알림신청자 발송</div>
+      <div class="noti-desc">새소식 작성 시 "알림 보내기"를 선택하면 전체 알림신청자에게 앱 푸시가 발송됩니다. 이벤트·리워드안내·달성률은 항상 선택하세요.</div>
+      <div class="noti-rec">이벤트 · 리워드안내 · 달성률 → 필수 선택</div>
+    </div>
+    <div class="noti-cell">
+      <div class="noti-label">맞춤 알림 발송</div>
+      <div class="noti-title">타겟 세분화 발송</div>
+      <div class="noti-desc">알림신청자 / 현재 참여 서포터 / 미결제 알림신청자 등으로 세분화할 수 있습니다. 마감 임박 새소식은 <strong>미결제 알림신청자만</strong> 타겟하면 효율이 높습니다.</div>
+      <div class="noti-rec">마감 임박 → 미결제 알림신청자만</div>
+    </div>
+  </div>
+
+  <!-- 주의사항 -->
+  <div class="sec-eyebrow" style="margin-bottom:16px">이렇게 쓰면 효과가 반감됩니다</div>
+  <div class="warn-row">
+    <div class="warn-cell">
+      <div class="warn-icon">⚠️</div>
+      <div class="warn-title">제목이 너무 평범하다</div>
+      <div class="warn-desc">새소식 제목은 앱 푸시 알림에 그대로 노출됩니다. "업데이트 안내", "새소식 드립니다" 같은 제목은 열어보지 않아요. 숫자·긴급성·혜택을 제목에 담으세요.</div>
+    </div>
+    <div class="warn-cell">
+      <div class="warn-icon">⚠️</div>
+      <div class="warn-title">[ ] 를 교체하지 않았다</div>
+      <div class="warn-desc">[N명], [날짜], [달성률] 등 괄호 안 내용을 그대로 발행하면 신뢰도가 크게 떨어집니다. 발행 전 반드시 실제 수치로 교체하세요.</div>
+    </div>
+    <div class="warn-cell">
+      <div class="warn-icon">⚠️</div>
+      <div class="warn-title">사진을 넣지 않았다</div>
+      <div class="warn-desc">이미지 없는 새소식은 클릭률이 절반 이하로 떨어집니다. 고화질 컷이 없으면 스마트폰으로 찍은 현장 컷이라도 꼭 넣어 주세요.</div>
+    </div>
+    <div class="warn-cell">
+      <div class="warn-icon">⚠️</div>
+      <div class="warn-title">1회만 발행하고 끝냈다</div>
+      <div class="warn-desc">새소식 1회 발행은 거의 효과가 없습니다. 최소 5회 이상, 각 타이밍에 맞게 발행해야 알림신청자 재방문과 전환율 유지가 가능합니다.</div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg2);border:1px solid var(--line2);border-left:3px solid var(--blue);border-radius:10px;padding:18px 22px">
+    <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">더 자세한 내용은 와디즈 메이커센터에서 확인하세요</div>
+    <div style="font-size:13px;font-weight:300;color:var(--muted);margin-bottom:14px;line-height:1.65">체험단 신청서 양식 작성 방법, 내부 광고 설정, 정산 관련 공식 가이드를 확인할 수 있습니다.</div>
+    <a href="https://makercenter.wadiz.kr/board/card/962?rownum=4&search_type=title&search_text=%EC%83%88%EC%86%8C%EC%8B%9D&category1_idx=&category2_idx=&page=1" target="_blank" style="font-size:12px;font-weight:600;color:var(--blue);text-decoration:none;border:1px solid rgba(46,107,230,.3);border-radius:8px;padding:8px 16px;background:var(--blue-light);display:inline-block">메이커센터 바로가기 ↗</a>
+  </div>
+
+</div>
+</div>
+
+<footer>
+  <div class="footer-brand">WADIZ 새소식 작성 가이드</div>
+  <div class="footer-copy">
+    본 가이드의 모든 내용(초안 템플릿, 운영 전략, 타이밍 기준값 포함)은 저작권법에 의해 보호됩니다.<br>
+    무단 복제·재배포·상업적 이용을 금지합니다. © 2025 Wadiz Corp. All rights reserved.
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  let cur='';
+  document.querySelectorAll('.full-sec[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id});
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.toggle('active',n.getAttribute('href')==='#'+cur));
+});
+
+function copyText(btn){
+  const content = btn.previousElementSibling;
+  navigator.clipboard.writeText(content.textContent.trim()).then(()=>{
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2000);
+  }).catch(()=>{
+    const r = document.createRange();
+    r.selectNode(content);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(r);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2000);
+  });
+}
+
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:.08});
+document.querySelectorAll('.tag-section,.draft-card').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
